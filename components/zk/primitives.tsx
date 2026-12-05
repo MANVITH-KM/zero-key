@@ -1,8 +1,50 @@
 'use client'
 
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+
+export function Tilt({ children, className, max = 5 }: { children: ReactNode; className?: string; max?: number }) {
+  const reduce = useReducedMotion()
+  const rx = useMotionValue(0)
+  const ry = useMotionValue(0)
+  const gx = useMotionValue(50)
+  const gy = useMotionValue(50)
+  const srx = useSpring(rx, { stiffness: 160, damping: 20 })
+  const sry = useSpring(ry, { stiffness: 160, damping: 20 })
+  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgba(22,139,255,0.13), rgba(255,46,136,0.04) 40%, transparent 65%)`
+
+  function onMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (reduce || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width
+    const py = (e.clientY - r.top) / r.height
+    ry.set((px - 0.5) * max * 2)
+    rx.set(-(py - 0.5) * max * 2)
+    gx.set(px * 100)
+    gy.set(py * 100)
+  }
+  function onLeave() {
+    rx.set(0)
+    ry.set(0)
+  }
+
+  return (
+    <motion.div
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 1100 }}
+      className={cn('group/tilt relative h-full transition-shadow duration-500 hover:shadow-[0_40px_80px_-40px_rgba(22,139,255,0.45)]', className)}
+    >
+      {children}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2] rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
+        style={{ background: glare }}
+      />
+    </motion.div>
+  )
+}
 
 export function Reveal({
   children,

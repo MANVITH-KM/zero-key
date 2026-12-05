@@ -4,7 +4,9 @@ import { motion, useInView } from 'motion/react'
 import { Laptop, Smartphone, Watch, Tablet } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { Brackets, LiveClock, Reveal, SectionHeading, StatusDot, TechLabel } from './primitives'
+import { FloatField } from './floating-objects'
+import { Brackets, LiveClock, Reveal, SectionHeading, StatusDot, TechLabel, Tilt } from './primitives'
+import { SecurityRadar } from './security-radar'
 
 function useCount(target: number, run: boolean, ms = 1600) {
   const [v, setV] = useState(0)
@@ -65,7 +67,15 @@ export function CommandCenter() {
   return (
     <section id="command" aria-labelledby="cmd-title" className="relative scroll-mt-20 py-24 md:py-36">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(22,139,255,0.5),transparent)]" />
-      <div className="zk-container flex flex-col gap-14 md:gap-20">
+      <FloatField
+        items={[
+          { kind: 'ring', left: '70%', top: '3%', size: 110, depth: 0.9, speed: 24 },
+          { kind: 'cube', left: '92%', top: '44%', size: 54, depth: 1.3, speed: 20 },
+          { kind: 'glyph', left: '1.5%', top: '60%', size: 52, depth: 1.1 },
+          { kind: 'shard', left: '40%', top: '8%', size: 9, depth: 1.5, tone: 'rose', delay: -3 },
+        ]}
+      />
+      <div className="zk-container relative z-10 flex flex-col gap-14 md:gap-20">
         <div id="cmd-title" className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <SectionHeading
             className="lg:col-span-8"
@@ -87,6 +97,7 @@ export function CommandCenter() {
         <div ref={ref} className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12 lg:gap-5">
           {/* Identity visualization — hero module */}
           <Reveal className="md:col-span-6 lg:col-span-7 lg:row-span-2">
+            <Tilt className="rounded-3xl">
             <div className="zk-panel relative h-full overflow-hidden rounded-3xl p-6 md:p-8">
               <div className="absolute inset-0 zk-grid-bg opacity-50 [mask-image:radial-gradient(circle_at_70%_50%,black,transparent_70%)]" aria-hidden="true" />
               <div className="relative flex h-full flex-col justify-between gap-10">
@@ -108,29 +119,17 @@ export function CommandCenter() {
                     </p>
                     <p className="max-w-xs text-sm leading-relaxed text-silver">Top 0.3% of identities on the ZERO KEY network this week.</p>
                   </div>
-                  <div className="relative size-44 shrink-0 md:size-52" aria-hidden="true">
-                    <div className="absolute inset-0 rounded-full border border-silver/10" />
-                    <div className="absolute inset-0 rounded-full zk-spin" style={{ ['--zk-speed' as string]: '6s', background: 'conic-gradient(from 0deg, transparent 0deg, rgba(22,139,255,0.35) 60deg, transparent 61deg)' }} />
-                    <div className="absolute inset-[18%] rounded-full border border-silver/10" />
-                    <div className="absolute inset-[36%] rounded-full border border-silver/10" />
-                    <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-silver/10" />
-                    <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-silver/10" />
-                    {[
-                      [30, 34, 'blue'],
-                      [66, 28, 'blue'],
-                      [70, 70, 'rose'],
-                      [40, 62, 'blue'],
-                    ].map(([x, y, tone], i) => (
-                      <span key={i} className={cn('absolute size-2 rounded-full zk-blink', tone === 'rose' ? 'bg-rose' : 'bg-electric')} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.4}s` }} />
-                    ))}
-                  </div>
+                  <SecurityRadar />
+
                 </div>
               </div>
             </div>
+            </Tilt>
           </Reveal>
 
           {/* Metrics */}
           <Reveal delay={0.1} className="md:col-span-3 lg:col-span-5">
+            <Tilt className="rounded-3xl">
             <div className="zk-panel relative flex h-full flex-col gap-6 rounded-3xl p-6">
               <TechLabel>Authentication health</TechLabel>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -140,10 +139,12 @@ export function CommandCenter() {
                 <Ring value={100} label="Encrypted at rest" run={inView} />
               </div>
             </div>
+            </Tilt>
           </Reveal>
 
           {/* System health */}
           <Reveal delay={0.15} className="md:col-span-3 lg:col-span-5">
+            <Tilt className="rounded-3xl">
             <div className="zk-panel relative flex h-full flex-col gap-5 rounded-3xl p-6">
               <div className="flex items-center justify-between">
                 <TechLabel>System health</TechLabel>
@@ -165,10 +166,12 @@ export function CommandCenter() {
               </div>
               <p className="text-sm text-slate">Latency 11ms · Uptime 412 days · 0 incidents</p>
             </div>
+            </Tilt>
           </Reveal>
 
           {/* Devices */}
           <Reveal delay={0.1} className="md:col-span-6 lg:col-span-5">
+            <Tilt className="rounded-3xl">
             <div className="zk-panel relative h-full rounded-3xl p-6">
               <TechLabel>Device constellation</TechLabel>
               <ul className="mt-5 flex flex-col">
@@ -194,10 +197,12 @@ export function CommandCenter() {
                 })}
               </ul>
             </div>
+            </Tilt>
           </Reveal>
 
           {/* Event stream */}
           <Reveal delay={0.15} className="md:col-span-6 lg:col-span-7">
+            <Tilt className="rounded-3xl">
             <div className="zk-panel relative h-full overflow-hidden rounded-3xl p-6">
               <Brackets tone="silver" />
               <div className="flex items-center justify-between">
@@ -221,6 +226,7 @@ export function CommandCenter() {
                 ))}
               </ol>
             </div>
+            </Tilt>
           </Reveal>
         </div>
       </div>
