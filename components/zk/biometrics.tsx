@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { FaceScanner } from './face-scanner'
 import { FingerprintScanner } from './fingerprint-scanner'
+import { FloatField } from './floating-objects'
 import { Reveal, SectionHeading } from './primitives'
 import { VoiceInterface } from './voice-orb'
 
@@ -20,7 +21,14 @@ export function Biometrics() {
 
   return (
     <section id="biometrics" aria-labelledby="bio-title" className="relative scroll-mt-20 py-24 md:py-36">
-      <div className="zk-container flex flex-col gap-14 md:gap-20">
+      <FloatField
+        items={[
+          { kind: 'diamond', left: '90%', top: '10%', size: 48, depth: 1, speed: 13 },
+          { kind: 'ring', left: '-3%', top: '48%', size: 140, depth: 0.7, speed: 30 },
+          { kind: 'sphere', left: '86%', top: '78%', size: 80, depth: 1.3, tone: 'rose', speed: 19 },
+        ]}
+      />
+      <div className="zk-container relative z-10 flex flex-col gap-14 md:gap-20">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div id="bio-title">
             <SectionHeading

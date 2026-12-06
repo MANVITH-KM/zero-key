@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, u
 import { ArrowDownRight, Power } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { CoreSculpture } from './core-sculpture'
+import { FloatField } from './floating-objects'
 import { ZkButton } from './magnetic'
 import { StatusDot, TechLabel } from './primitives'
 
@@ -58,6 +59,16 @@ export function Hero() {
         <div className="absolute inset-x-[-50%] bottom-0 h-[200%] origin-bottom zk-grid-bg [transform:rotateX(68deg)] [mask-image:linear-gradient(to_top,black,transparent_70%)]" />
       </div>
 
+      <FloatField
+        items={[
+          { kind: 'sphere', left: '49%', top: '15%', size: 64, depth: 1.4, speed: 15 },
+          { kind: 'cube', left: '52%', top: '66%', size: 44, depth: 1.8, speed: 16 },
+          { kind: 'panel', left: '3%', top: '83%', size: 150, depth: 0.7, speed: 20, delay: -6 },
+          { kind: 'shard', left: '46%', top: '44%', size: 8, depth: 2, delay: -1, showOnMobile: true },
+          { kind: 'shard', left: '88%', top: '14%', size: 10, depth: 1.2, tone: 'rose', delay: -4, showOnMobile: true },
+          { kind: 'shard', left: '8%', top: '20%', size: 7, depth: 1.6, delay: -7 },
+        ]}
+      />
       <div className="zk-container relative grid flex-1 grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
         <motion.div style={{ y: textY, opacity: fade }} className="relative z-10 order-2 flex flex-col gap-8 pb-16 lg:order-1 lg:col-span-7 lg:pb-0">
           <motion.div
